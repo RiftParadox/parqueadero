@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Login Personalizado</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="bg-light d-flex align-items-center vh-100">
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <div class="card shadow border-0">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4">Iniciar Sesión</h2>
+
+                    <div th:if="${param.error}" class="alert alert-danger py-2 text-center" role="alert">
+                        Usuario o contraseña incorrectos.
+                    </div>
+
+                    <div th:if="${param.success}" class="alert alert-success py-2 text-center" role="alert">
+                        ¡Registro exitoso! Ya puedes entrar.
+                    </div>
+
+                    <form th:action="@{/login}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Usuario</label>
+                            <input type="text" name="username" class="form-control" placeholder="Tu usuario" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Contraseña</label>
+                            <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">Entrar</button>
+                            <hr class="my-3">
+                            <a th:href="@{/registro}" class="btn btn-outline-secondary">Crear cuenta nueva</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <p class="text-center mt-3 text-muted">&copy; 2026 Luis Spring Security</p>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
